@@ -1,4 +1,4 @@
-module github.com/tomgrv/terraform-provider-ovh
+module github.com/tomgrv/terraform-provider-ovhx
 
 go 1.27.5
 

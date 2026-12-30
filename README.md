@@ -1,4 +1,4 @@
-# terraform-provider-ovh (`ovhx`)
+# terraform-provider-ovhx
 
 Terraform provider for the OVHcloud API calls that the official [`ovh/ovh`](https://github.com/ovh/terraform-provider-ovh) provider has no resource for.
 It is used next to the official one, not instead of it. Resources are prefixed `ovhx_` so that the two never collide.
@@ -25,8 +25,8 @@ Arguments of each are in [`docs/`](./docs). Nothing is ever ordered: mailboxes g
 Terraform 1.11 or later. The provider is not on the Terraform Registry: build it into the local plugin folder, with Go.
 
 ```sh
-dir="$HOME/.terraform.d/plugins/registry.terraform.io/tomgrv/ovh/0.0.1/$(go env GOOS)_$(go env GOARCH)"
-CGO_ENABLED=0 go build -trimpath -o "$dir/terraform-provider-ovh_v0.0.1" .
+dir="$HOME/.terraform.d/plugins/registry.terraform.io/tomgrv/ovhx/0.0.1/$(go env GOOS)_$(go env GOARCH)"
+CGO_ENABLED=0 go build -trimpath -o "$dir/terraform-provider-ovhx_v0.0.1" .
 ```
 
 See [`examples/provider/provider.tf`](./examples/provider/provider.tf).
