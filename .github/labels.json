@@ -1,0 +1,52 @@
+[
+    {
+        "color": "b60205",
+        "description": "Must do: continuity or strategic objective, fix before release",
+        "name": "10 must"
+    },
+    {
+        "color": "fbca04",
+        "description": "Should do: high value, important but not critical before release",
+        "name": "20 should"
+    },
+    {
+        "color": "0e8a16",
+        "description": "Could do: optional, fix before release if possible",
+        "name": "30 could"
+    },
+    {
+        "color": "006b75",
+        "description": "Improvements or additions to documentation",
+        "name": "50 documentation"
+    },
+    {
+        "color": "ffffff",
+        "name": "90 wontdo",
+        "description": "Won't do now: consciously deferred"
+    },
+    {
+        "color": "cfd3d7",
+        "name": "80 duplicate",
+        "description": "Already tracked elsewhere"
+    },
+    {
+        "color": "c5def5",
+        "description": "Further information is requested",
+        "name": "question"
+    },
+    {
+        "color": "b9f7e2",
+        "description": "New feature or request",
+        "name": "enhancement"
+    },
+    {
+        "color": "d4c5f9",
+        "description": "Tasks that could be delegated to IA or interns when capacity allows",
+        "name": "leftover"
+    },
+    {
+        "color": "bfd4f2",
+        "description": "Parked by the owner: agents skip it until the label is removed",
+        "name": "70 parked"
+    }
+]
