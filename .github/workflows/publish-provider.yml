@@ -1,0 +1,65 @@
+# @format
+
+name: Publish Provider
+
+# Builds, signs and publishes the provider binaries for the Terraform Registry.
+# Release Prod creates the tag. A tag it pushes with GITHUB_TOKEN triggers no push workflow, hence workflow_run.
+on:
+  push:
+    tags:
+      # Not v0 or v0.1, the moving tags that Release Prod maintains.
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_run:
+    workflows:
+      - 'Release Prod'
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publish provider
+    if: github.ref_type == 'tag' || github.event.workflow_run.conclusion == 'success'
+    # Holds GPG_PRIVATE_KEY and GPG_PASSPHRASE.
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
+      - name: Find the tag to publish
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(git describe --tags --exact-match --match 'v[0-9]*.[0-9]*.[0-9]*' 2> /dev/null || true)
+          # A dry run creates no tag, and a published version is never replaced.
+          if [ -z "$tag" ] || { [ "$GITHUB_EVENT_NAME" = workflow_run ] && gh release view "$tag" > /dev/null 2>&1; }; then
+            echo "::notice::No new version to publish."
+            exit 0
+          fi
+          echo "name=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@v7
+        if: steps.tag.outputs.name
+        with:
+          go-version-file: go.mod
+      - id: gpg
+        if: steps.tag.outputs.name
+        uses: crazy-max/ghaction-import-gpg@v7
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+      - uses: goreleaser/goreleaser-action@v7
+        if: steps.tag.outputs.name
+        with:
+          version: 2.17.0
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GORELEASER_CURRENT_TAG: ${{ steps.tag.outputs.name }}
+          GPG_FINGERPRINT: ${{ steps.gpg.outputs.fingerprint }}
