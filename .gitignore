@@ -37,3 +37,9 @@ Homestead.yaml
 /public/hot
 /public/css
 /public/js
+## Go provider
+/terraform-provider-ovh
+/dist
+## Terraform
+.terraform
+*.tfstate*
