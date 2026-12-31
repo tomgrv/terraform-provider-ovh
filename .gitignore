@@ -38,7 +38,7 @@ Homestead.yaml
 /public/css
 /public/js
 ## Go provider
-/terraform-provider-ovh
+/terraform-provider-ovhx
 /dist
 ## Terraform
 .terraform

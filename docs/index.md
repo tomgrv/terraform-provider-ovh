@@ -17,7 +17,7 @@ terraform {
 
   required_providers {
     ovh  = { source = "ovh/ovh" }
-    ovhx = { source = "tomgrv/ovh" }
+    ovhx = { source = "tomgrv/ovhx" }
   }
 }
 
